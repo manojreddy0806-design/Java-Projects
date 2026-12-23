@@ -1,4 +1,4 @@
-# Day 1: Inventory ledger
+# Inventory Ledger
 
 A command line stock tracker for a phone store. It records what arrives and what sells, warns about low stock, and keeps the data between runs.
 
