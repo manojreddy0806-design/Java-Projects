@@ -6,7 +6,7 @@ import java.io.Serializable;
 public record Movement(String sku, Type type, int quantity) implements Serializable {
 
     public enum Type {
-        RECEIVED(+1), SOLD(-1);
+        RECEIVED(+1), SOLD(-1), RETURNED(+1);
 
         private final int sign;
 
