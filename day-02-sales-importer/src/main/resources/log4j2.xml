@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <!-- Problems go to the screen. Everything goes to a file that starts fresh at 5 MB. -->
+    <Console name="Console" target="SYSTEM_ERR">
+      <PatternLayout pattern="%-5level [%X{file}] %msg%n%ex{0}"/>
+      <ThresholdFilter level="WARN"/>
+    </Console>
+    <RollingFile name="File" fileName="logs/import.log" filePattern="logs/import-%i.log">
+      <PatternLayout pattern="%d %-5level %t [%X{file}] %logger{1} - %msg%n"/>
+      <SizeBasedTriggeringPolicy size="5 MB"/>
+      <DefaultRolloverStrategy max="5"/>
+    </RollingFile>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      <AppenderRef ref="Console"/>
+      <AppenderRef ref="File"/>
+    </Root>
+  </Loggers>
+</Configuration>
