@@ -34,7 +34,7 @@ class SalesFileReader implements Runnable {
                 log.info("Finished: {} accepted, {} rejected", accepted, rejected);
             } catch (IOException | RuntimeException e) {
                 failed = true;
-                log.error("Could not read the whole file", e);
+                log.error("Could not read the whole file: {}", e.toString(), e);
             }
             // Always sent, even after a failure, because the importer waits for one per file.
             queue.put(new FileResult(name, accepted, rejected, failed));
