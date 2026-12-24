@@ -1,0 +1,10 @@
+Files read:      3
+Files failed:    []
+Sales counted:   8
+Duplicates:      2
+Conflicting ids: []
+Lines rejected:  1
+Revenue by store
+  Boston: $1609.44
+  Lowell: $2404.43
+Top products:    {CASE=7, CHARGER=3, IP15=3}

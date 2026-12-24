@@ -1,0 +1,4 @@
+sale_id,store,date,sku,quantity,unit_price
+L-2001,Lowell,2026-01-05,CASE,4,19.99
+L-2002,Lowell,2026-01-05,IP15,2,799.99
+L-2005,Lowell,2026-01-07,PX8,1,699.50

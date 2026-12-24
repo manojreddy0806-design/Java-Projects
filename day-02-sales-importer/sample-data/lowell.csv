@@ -1,0 +1,5 @@
+sale_id,store,date,sku,quantity,unit_price
+L-2001,Lowell,2026-01-05,CASE,4,19.99
+L-2002,Lowell,2026-01-05,IP15,2,799.99
+L-2003,Lowell,2026-01-06,CASE,zero,19.99
+L-2004,Lowell,2026-01-06,CHARGER,1,24.99
