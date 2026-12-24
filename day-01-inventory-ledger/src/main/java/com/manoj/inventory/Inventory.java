@@ -30,6 +30,10 @@ public class Inventory implements Serializable {
     public synchronized void receive(String sku, int quantity) {
         record(new Movement(find(sku).sku(), Movement.Type.RECEIVED, quantity));
     }
+    
+    public synchronized void returnItem(String sku, int quantity) {
+        record(new Movement(find(sku).sku(), Movement.Type.RETURNED, quantity));
+    }
 
     public synchronized void sell(String sku, int quantity) {
         Movement sale = new Movement(find(sku).sku(), Movement.Type.SOLD, quantity);
