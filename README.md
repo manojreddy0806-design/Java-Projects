@@ -4,6 +4,17 @@ Hi, I'm Manoj, a Computer Science graduate from UMass Lowell. These are my Java 
 
 ## Projects
 
+### [Sales File Importer](day-02-sales-importer)
+
+A command line tool that reads daily sales files from many phone stores in parallel and adds them up into one report.
+
+- Reads several files at once and passes sales through a size-limited queue, so fast readers wait instead of piling up work
+- Skips bad lines and logs the file, line number and reason for each one
+- Counts a file that was sent twice only once, and flags sales that share an id but do not match
+- Keeps going when a file is broken, and loses nothing in a test with 40 files on 8 threads
+
+**Built with:** Java 17, ExecutorService, BlockingQueue, Log4j2, streams, JUnit 5, Maven
+
 ### [Inventory Ledger](day-01-inventory-ledger)
 
 A command line app that tracks stock for a phone store.
