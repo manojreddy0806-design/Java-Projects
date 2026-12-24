@@ -128,4 +128,12 @@ class InventoryTest {
         assertTrue(App.run(inventory, "report").contains("$3497.50"));
         assertThrows(IllegalArgumentException.class, () -> App.run(inventory, "sell PX8"));
     }
+
+        @Test
+    void returnedItemsGoBackIntoStock() {
+        inventory.receive("IP15", 5);
+        inventory.sell("IP15", 2);
+        inventory.returnItem("IP15", 1);
+        assertEquals(4, inventory.stockOf("IP15"));
+    }
 }
