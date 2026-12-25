@@ -1,0 +1,23 @@
+# A MySQL server for this project. The password is only for this local database.
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: store
+      MYSQL_USER: store
+      MYSQL_PASSWORD: ${DB_PASSWORD:-local-only}
+    ports:
+      - "127.0.0.1:3307:3306" # 3307 so it does not clash with a MySQL already on this computer
+    volumes:
+      - store-data:/var/lib/mysql
+      - ./docker/create-test-database.sql:/docker-entrypoint-initdb.d/create-test-database.sql:ro
+    healthcheck:
+      # A real login over TCP, because MySQL starts once without TCP while it sets itself up.
+      test: mysql -h 127.0.0.1 -u store -p"$$MYSQL_PASSWORD" -e "SELECT 1" store
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+volumes:
+  store-data:
