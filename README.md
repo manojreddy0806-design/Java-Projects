@@ -4,6 +4,17 @@ Hi, I'm Manoj, a Computer Science graduate from UMass Lowell. These are my Java 
 
 ## Projects
 
+### [Store Database](day-03-store-database)
+
+A MySQL database for a chain of phone stores, with a command line app that records stock and sales through JDBC.
+
+- Saves each sale as one transaction, so a sale that cannot be filled changes nothing
+- Never sells more than is in stock, tested with 200 sales on 8 threads
+- Prints a monthly report of units and revenue for each store
+- Compares three versions of one query, where an index and a better date filter cut rows read from 50,001 to 792
+
+**Built with:** Java 17, JDBC, MySQL, SQL indexes and query tuning, Docker Compose, JUnit 5, Maven
+
 ### [Sales File Importer](day-02-sales-importer)
 
 A command line tool that reads daily sales files from many phone stores in parallel and adds them up into one report.
@@ -33,6 +44,8 @@ You need Java 17 and Maven. Open a project folder and run:
 ```bash
 mvn package
 ```
+
+The Store Database also needs Docker. Run `docker compose up -d --wait` in its folder first, because its tests use a real MySQL server.
 
 Each project's README shows how to start it.
 
