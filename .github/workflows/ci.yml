@@ -9,6 +9,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Start MySQL for the store database
+        run: docker compose -f day-03-store-database/docker-compose.yml up -d --wait
       - name: Test every Maven project
         run: |
           for pom in */pom.xml; do
@@ -22,3 +24,13 @@ jobs:
           java -jar target/sales-importer-1.0.0.jar sample-data 4 | tee report.txt
           diff sample-data/expected-report.txt report.txt
           grep "reader-" logs/import.log
+      - name: Run the store database with 50,000 sales
+        working-directory: day-03-store-database
+        run: |
+          app="java -jar target/store-database-1.0.0.jar"
+          $app demo 50000
+          $app sell Lowell IP15=1 CASE=2
+          $app stock Lowell IP15 | tee stock.txt
+          grep -x "IP15 in stock: 19" stock.txt
+          $app report Lowell 2026-03
+          $app tune Lowell 2026-03
