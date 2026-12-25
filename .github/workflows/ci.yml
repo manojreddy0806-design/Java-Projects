@@ -29,8 +29,8 @@ jobs:
         run: |
           app="java -jar target/store-database-1.0.0.jar"
           $app demo 50000
+          $app tune Lowell 2026-03
           $app sell Lowell IP15=1 CASE=2
           $app stock Lowell IP15 | tee stock.txt
           grep -x "IP15 in stock: 19" stock.txt
           $app report Lowell 2026-03
-          $app tune Lowell 2026-03

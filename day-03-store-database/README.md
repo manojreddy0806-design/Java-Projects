@@ -17,10 +17,10 @@ java -jar target/store-database-1.0.0.jar demo 50000
 `demo` creates the tables and fills them with made-up sales. Then try:
 
 ```bash
+java -jar target/store-database-1.0.0.jar tune Lowell 2026-03
 java -jar target/store-database-1.0.0.jar sell Lowell IP15=1 CASE=2
 java -jar target/store-database-1.0.0.jar stock Lowell IP15
 java -jar target/store-database-1.0.0.jar report Lowell 2026-03
-java -jar target/store-database-1.0.0.jar tune Lowell 2026-03
 ```
 
 `docker compose down` stops the database, and `docker compose down -v` also deletes its data. To use another server, set `DB_URL`, `DB_USER` and `DB_PASSWORD`.
