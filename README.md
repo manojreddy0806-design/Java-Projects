@@ -4,6 +4,17 @@ Hi, I'm Manoj, a Computer Science graduate from UMass Lowell. These are my Java 
 
 ## Projects
 
+### [Shift Scheduler](day-04-shift-scheduler)
+
+A command line tool that plans a week of shifts for a phone store and writes a message for each employee and the manager.
+
+- Follows each person's available days and weekly hours, and leaves at least 10 hours between shifts
+- Fills the hardest shifts first, then shares the work with whoever has the fewest hours
+- Says why each person was ruled out when nobody can take a shift
+- Keeps going when one message fails, and was checked against 500 random weeks
+
+**Built with:** Java 17, Lombok, JUnit 5, Mockito, java.time, Maven
+
 ### [Store Database](day-03-store-database)
 
 A MySQL database for a chain of phone stores, with a command line app that records stock and sales through JDBC.
