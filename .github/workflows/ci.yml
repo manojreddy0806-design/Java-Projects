@@ -34,3 +34,12 @@ jobs:
           $app stock Lowell IP15 | tee stock.txt
           grep -x "IP15 in stock: 19" stock.txt
           $app report Lowell 2026-03
+      - name: Run the shift scheduler on its sample data
+        working-directory: day-04-shift-scheduler
+        run: |
+          app="java -jar target/shift-scheduler-1.0.0.jar"
+          $app preview sample-data 2026-03-02 | tee plan.txt
+          diff sample-data/expected-plan.txt plan.txt
+          week=$(date -d "next monday" +%F)
+          $app publish sample-data "$week" target/outbox
+          cat "target/outbox/$week/Ana.txt"

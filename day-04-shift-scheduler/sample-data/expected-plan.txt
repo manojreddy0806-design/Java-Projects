@@ -1,0 +1,21 @@
+Week of 2026-03-02
+Mon 2 Mar 09:00-15:00    MON-OPEN       Chloe
+Mon 2 Mar 14:00-21:00    MON-CLOSE      Dev
+Tue 3 Mar 09:00-15:00    TUE-OPEN       Ana
+Tue 3 Mar 14:00-21:00    TUE-CLOSE      Dev
+Wed 4 Mar 09:00-15:00    WED-OPEN       Ana
+Wed 4 Mar 14:00-21:00    WED-CLOSE      Dev
+Thu 5 Mar 09:00-15:00    THU-OPEN       Ben
+Thu 5 Mar 14:00-21:00    THU-CLOSE      Ana
+Fri 6 Mar 09:00-15:00    FRI-OPEN       Ben
+Fri 6 Mar 14:00-21:00    FRI-CLOSE      Ana
+Sat 7 Mar 09:00-15:00    SAT-OPEN       Chloe
+Sat 7 Mar 14:00-21:00    SAT-CLOSE      Dev
+Sun 8 Mar 09:00-15:00    SUN-OPEN       Chloe
+Sun 8 Mar 14:00-21:00    SUN-CLOSE      Ben
+Open shifts: 1
+Sun 8 Mar 22:00-02:00    SUN-STOCKTAKE
+  Ana: not available
+  Ben: needs 10 hours of rest around SUN-CLOSE
+  Chloe: needs 10 hours of rest around SUN-OPEN
+  Dev: not available
