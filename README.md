@@ -4,6 +4,17 @@ Hi, I'm Manoj, a Computer Science graduate from UMass Lowell. These are my Java 
 
 ## Projects
 
+### [Month-End Reports](day-05-month-end-reports)
+
+An Oracle PL/SQL package, with a Java command line app, that closes a phone store chain's books at the end of each month.
+
+- Adds up sales, returns, expenses and commission, then saves one report per store
+- Locks a closed month in the database, so no program can change it until it is reopened
+- Closes every store that is ready, and says why any other store is still open
+- Counts a sale that is being saved while the month closes, or refuses it, but never loses it
+
+**Built with:** Java 17, Oracle, PL/SQL procedures, functions, packages and triggers, JDBC, Docker Compose, JUnit 5, Maven
+
 ### [Shift Scheduler](day-04-shift-scheduler)
 
 A command line tool that plans a week of shifts for a phone store and writes a message for each employee and the manager.
@@ -56,7 +67,7 @@ You need Java 17 and Maven. Open a project folder and run:
 mvn package
 ```
 
-The Store Database also needs Docker. Run `docker compose up -d --wait` in its folder first, because its tests use a real MySQL server.
+The Store Database and Month-End Reports also need Docker. Run `docker compose up -d --wait` in the project's folder first, because their tests use a real MySQL or Oracle server.
 
 Each project's README shows how to start it.
 
