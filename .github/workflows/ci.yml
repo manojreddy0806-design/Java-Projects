@@ -11,6 +11,8 @@ jobs:
           java-version: '17'
       - name: Start MySQL for the store database
         run: docker compose -f day-03-store-database/docker-compose.yml up -d --wait
+      - name: Start Oracle for the month-end reports
+        run: docker compose -f day-05-month-end-reports/docker-compose.yml up -d --wait
       - name: Test every Maven project
         run: |
           for pom in */pom.xml; do
@@ -43,3 +45,18 @@ jobs:
           week=$(date -d "next monday" +%F)
           $app publish sample-data "$week" target/outbox
           cat "target/outbox/$week/Ana.txt"
+      - name: Close two months with the month-end reports
+        working-directory: day-05-month-end-reports
+        run: |
+          app="java -jar target/month-end-reports-1.0.0.jar"
+          $app demo
+          $app close-all 2026-01 | tee january.txt
+          grep -x "Stores closed: 3" january.txt
+          $app close-all 2026-02 | tee february.txt
+          grep -x "Stores closed: 2" february.txt
+          sale=$(grep -oP "Still open: Nashua.*first is sale \K\d+" february.txt)
+          $app assign "$sale" Emma
+          $app close-all 2026-02 | grep -x "Stores closed: 1"
+          $app report Lowell 2026-02 | tee report.txt
+          diff sample-output/lowell-2026-02.txt report.txt
+          if $app sell Lowell Ana 50 2026-02-15; then echo "A closed month was changed"; exit 1; fi

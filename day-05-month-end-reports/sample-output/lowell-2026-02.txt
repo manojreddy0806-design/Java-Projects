@@ -1,0 +1,11 @@
+Lowell, 2026-02
+
+Sales                    57
+Revenue            19459.45  (-9.8% on the month before)
+Expenses            2810.40
+Commission           404.08
+Profit             16244.97
+
+Employee              Sales   Commission
+Ana                11489.73       244.69
+Ben                 7969.72       159.39
