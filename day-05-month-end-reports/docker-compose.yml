@@ -1,0 +1,22 @@
+# An Oracle server for this project. The passwords are only for this local database.
+services:
+  oracle:
+    image: gvenzl/oracle-free:23-slim-faststart
+    environment:
+      ORACLE_RANDOM_PASSWORD: "yes" # for the admin accounts, which this project never uses
+      APP_USER: store
+      APP_USER_PASSWORD: local-only
+    ports:
+      - "127.0.0.1:1522:1521" # 1522 so it does not clash with an Oracle already on this computer
+    volumes:
+      - store-data:/opt/oracle/oradata
+      - ./docker/create-test-user.sql:/container-entrypoint-initdb.d/create-test-user.sql:ro
+    healthcheck:
+      # Logs in as the test user, because that user is the last thing the setup creates.
+      test: sqlplus -L -S store_test/local-only@//localhost:1521/FREEPDB1 < /dev/null
+      interval: 5s
+      timeout: 20s
+      retries: 60
+
+volumes:
+  store-data:
