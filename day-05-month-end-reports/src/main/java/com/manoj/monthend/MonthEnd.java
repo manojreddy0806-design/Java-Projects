@@ -165,7 +165,8 @@ public class MonthEnd {
                 return result;
             } catch (SQLException e) {
                 connection.rollback();
-                throw isRule(e) ? new ReportException(ruleMessage(e)) : e;
+                if (isRule(e)) throw new ReportException(ruleMessage(e));
+                throw e;
             } catch (IOException | RuntimeException e) {
                 connection.rollback();
                 throw e;
