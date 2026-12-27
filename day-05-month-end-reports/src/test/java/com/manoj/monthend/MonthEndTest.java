@@ -2,6 +2,7 @@ package com.manoj.monthend;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.zaxxer.hikari.HikariDataSource;
 import java.math.BigDecimal;
 import java.sql.CallableStatement;
 import java.sql.Connection;
@@ -18,7 +19,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-import javax.sql.DataSource;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -34,7 +35,7 @@ class MonthEndTest {
     private static final YearMonth FEBRUARY = YearMonth.of(2026, 2);
     private static final LocalDateTime MID_JANUARY = LocalDateTime.of(2026, 1, 15, 12, 0);
 
-    private static DataSource dataSource;
+    private static HikariDataSource dataSource;
     private static MonthEnd monthEnd;
 
     @BeforeAll
@@ -44,6 +45,9 @@ class MonthEndTest {
         monthEnd = new MonthEnd(dataSource);
         monthEnd.install();
     }
+
+    @AfterAll
+    static void disconnect() { dataSource.close(); }
 
     @BeforeEach
     void startWithTwoStores() throws Exception {

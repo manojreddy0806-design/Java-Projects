@@ -66,6 +66,7 @@ The code is in [month_end.sql](src/main/resources/month_end.sql).
 
 ## Limits
 
+- The app opens a new connection for each call, which is fine for a command line tool. A server would need a connection pool, and the tests already use one: without it, Oracle refused some of their connections.
 - The lock covers all stores, so every till waits for the moment a close takes. Locking one store's row instead would mean every sale has to take that lock too.
 - Reopening a month deletes its report. It does not keep a history of who reopened it or why.
 - The passwords in `docker-compose.yml` and `docker/` are only for this local database, which only accepts connections from your own computer.

@@ -1,5 +1,7 @@
 package com.manoj.monthend;
 
+import com.zaxxer.hikari.HikariConfig;
+import com.zaxxer.hikari.HikariDataSource;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -12,9 +14,16 @@ class TestDatabase {
     private static final List<String> TABLES =
             List.of("month_end_staff", "month_end_reports", "sales", "expenses", "employees", "stores");
 
-    static DataSource connect() throws SQLException {
+    /**
+     * The tests share 10 connections. Opening a new one for every statement means hundreds in a few
+     * seconds, and Oracle's listener then starts to refuse them with ORA-12516.
+     */
+    static HikariDataSource connect() throws SQLException {
         String url = System.getenv().getOrDefault("TEST_DB_URL", "jdbc:oracle:thin:@//localhost:1522/FREEPDB1");
-        return App.connect(url, "store_test", "local-only");
+        HikariConfig config = new HikariConfig();
+        config.setDataSource(App.connect(url, "store_test", "local-only"));
+        config.setMaximumPoolSize(10);
+        return new HikariDataSource(config);
     }
 
     static void dropTables(DataSource dataSource) throws SQLException {
