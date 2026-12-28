@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+  <!-- The servlets, the filter and the listener are found by their annotations. This file holds the settings. -->
+  <display-name>Repair Desk</display-name>
+
+  <context-param>
+    <description>Where tickets are kept, unless -Drepair.db says otherwise</description>
+    <param-name>repair.db</param-name>
+    <param-value>jdbc:h2:~/repair-desk/tickets</param-value>
+  </context-param>
+  <context-param>
+    <description>Prices look the same whatever language the browser asks for</description>
+    <param-name>jakarta.servlet.jsp.jstl.fmt.locale</param-name>
+    <param-value>en-US</param-value>
+  </context-param>
+
+  <session-config>
+    <session-timeout>60</session-timeout>
+    <cookie-config>
+      <http-only>true</http-only>
+    </cookie-config>
+    <!-- Never put the session id in a link, where it could be shared by accident. -->
+    <tracking-mode>COOKIE</tracking-mode>
+  </session-config>
+
+  <!-- No location is named for one code, so this page is used for every error. -->
+  <error-page>
+    <location>/WEB-INF/views/error.jsp</location>
+  </error-page>
+
+  <jsp-config>
+    <jsp-property-group>
+      <url-pattern>*.jsp</url-pattern>
+      <page-encoding>UTF-8</page-encoding>
+      <!-- Java code inside a JSP is an error. The pages only use JSTL and expressions. -->
+      <scripting-invalid>true</scripting-invalid>
+      <trim-directive-whitespaces>true</trim-directive-whitespaces>
+      <default-content-type>text/html;charset=UTF-8</default-content-type>
+    </jsp-property-group>
+  </jsp-config>
+
+  <request-character-encoding>UTF-8</request-character-encoding>
+  <response-character-encoding>UTF-8</response-character-encoding>
+</web-app>
