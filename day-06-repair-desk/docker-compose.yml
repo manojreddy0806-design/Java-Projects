@@ -1,0 +1,20 @@
+# Tomcat with the app in it. Build the war first with: mvn verify
+services:
+  tomcat:
+    image: tomcat:10.1-jdk17
+    environment:
+      CATALINA_OPTS: -Drepair.db=jdbc:h2:/data/tickets
+      TZ: America/New_York
+    ports:
+      - "127.0.0.1:8080:8080" # only this computer can open it, because the app has no login
+    volumes:
+      - ./target/repair-desk.war:/usr/local/tomcat/webapps/repair-desk.war:ro
+      - repair-data:/data
+    healthcheck:
+      test: curl -fsS -o /dev/null http://localhost:8080/repair-desk/tickets
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+volumes:
+  repair-data:

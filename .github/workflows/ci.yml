@@ -60,3 +60,19 @@ jobs:
           $app report Lowell 2026-02 | tee report.txt
           diff sample-output/lowell-2026-02.txt report.txt
           if $app sell Lowell Ana 50 2026-02-15; then echo "A closed month was changed"; exit 1; fi
+      - name: Take a phone through the repair desk on Tomcat
+        working-directory: day-06-repair-desk
+        run: |
+          docker compose up -d --wait || { docker compose logs; exit 1; }
+          site=http://localhost:8080/repair-desk
+          token=$(curl -fsS -c cookies.txt "$site/tickets/new" | grep -oP 'name="token" value="\K[^"]+')
+          curl -fsS -L -b cookies.txt "$site/tickets/new" --data-urlencode "token=$token" \
+            -d "customer=Ana Silva" -d "phone=978-555-0142" -d "device=iPhone 15" \
+            -d "problem=Cracked screen" -d "quote=189.99" | tee ticket.html
+          grep "Ticket 1 is open for Ana Silva" ticket.html
+          curl -fsS -L -b cookies.txt "$site/tickets/1" --data-urlencode "token=$token" \
+            -d "from=RECEIVED" -d "to=REPAIRING" -d "note=New screen ordered" -o /dev/null
+          docker compose restart
+          docker compose up -d --wait
+          curl -fsS "$site/tickets/1" | tee ticket.html
+          grep "New screen ordered" ticket.html
