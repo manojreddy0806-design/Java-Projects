@@ -4,6 +4,17 @@ Hi, I'm Manoj, a Computer Science graduate from UMass Lowell. These are my Java 
 
 ## Projects
 
+### [Repair Desk](day-06-repair-desk)
+
+A web app for the repair counter of a phone store, where staff take in phones and follow each repair until it is collected.
+
+- Opens a ticket for each phone, and finds it again by customer, phone number or device
+- Only offers the steps a repair can take next, and keeps a dated history of each one
+- Warns the second person when two people change the same ticket at once
+- Refuses forms sent from other websites, and shows anything typed in as plain text
+
+**Built with:** Java 17, Servlets, JSP, JSTL, Tomcat, JDBC, H2, Docker Compose, JUnit 5, Maven
+
 ### [Month-End Reports](day-05-month-end-reports)
 
 An Oracle PL/SQL package, with a Java command line app, that closes a phone store chain's books at the end of each month.
@@ -68,6 +79,8 @@ mvn package
 ```
 
 The Store Database and Month-End Reports also need Docker. Run `docker compose up -d --wait` in the project's folder first, because their tests use a real MySQL or Oracle server.
+
+The Repair Desk is a web app. Build it with `mvn verify`, which also tests it in a real Tomcat, then start it with Docker or your own Tomcat 10.1.
 
 Each project's README shows how to start it.
 
