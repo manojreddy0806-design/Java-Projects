@@ -7,6 +7,7 @@ import jakarta.servlet.annotation.WebListener;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.time.Clock;
+import org.h2.Driver;
 import org.h2.jdbcx.JdbcConnectionPool;
 
 /** Tomcat calls this when the app starts and stops. It opens the database once and shares it with every servlet. */
@@ -35,5 +36,7 @@ public class AppListener implements ServletContextListener {
     @Override
     public void contextDestroyed(ServletContextEvent event) {
         if (pool != null) pool.dispose();
+        // Java keeps a list of database drivers. Left on it, this one would keep the stopped app in memory.
+        Driver.unload();
     }
 }
