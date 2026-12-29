@@ -1,0 +1,15 @@
+Ana worked on Website, 2026-03-02 09:00 to 12:05, billed as 3:15
+Ana worked on Online menu, 2026-03-03 13:00 to 14:40, billed as 1:45
+The Website rate is now $90.00 an hour
+Ana worked on Website, 2026-03-04 09:00 to 11:00, billed as 2:00
+Ana approves her own time -> refused: Ana is not a manager of Mill City Web
+Raj bills March too early -> refused: Not approved yet for Harbor Cafe in 2026-03: 1
+
+Invoice from Mill City Web to Harbor Cafe, 2026-03
+  Website       3:15 x $80.00    $260.00
+  Online menu   1:45 x $65.50    $114.63
+  Website       2:00 x $90.00    $180.00
+  Total                          $554.63
+
+Raj bills March again -> refused: Nothing to bill Harbor Cafe for 2026-03
+Zoe from Canal Design clocks in on Website -> refused: Zoe cannot work on a project of another company

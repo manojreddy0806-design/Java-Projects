@@ -76,3 +76,8 @@ jobs:
           docker compose up -d --wait
           curl -fsS "$site/tickets/1" | tee ticket.html
           grep "New screen ordered" ticket.html
+      - name: Run the TimeTrack design demo
+        working-directory: day-07-timetrack-design
+        run: |
+          java -jar target/timetrack-design-1.0.0.jar | tee demo.txt
+          diff sample-output/demo.txt demo.txt
