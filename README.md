@@ -4,6 +4,17 @@ Hi, I'm Manoj, a Computer Science graduate from UMass Lowell. These are my Java 
 
 ## Projects
 
+### [TimeTrack Design](day-07-timetrack-design)
+
+The object design of a time clock and billing app shared by many companies, drawn in UML and written in plain Java.
+
+- Goes from what people need to classes, with class, sequence and state diagrams that GitHub draws on the page
+- Fails the build when the class diagrams and the code no longer match
+- Keeps each company's people, projects and time apart
+- Bills a client's month only once, and only when all of its time is approved
+
+**Built with:** Java 17, OOAD, UML, Mermaid, records, interfaces, reflection, JUnit 5, Maven
+
 ### [Repair Desk](day-06-repair-desk)
 
 A web app for the repair counter of a phone store, where staff take in phones and follow each repair until it is collected.
