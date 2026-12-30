@@ -1,0 +1,10 @@
+[
+  {"sku": "IP15", "name": "iPhone 15", "category": "PHONES", "price": 699.00, "clearance": false, "version": 1},
+  {"sku": "SM-S24", "name": "Galaxy S24", "category": "PHONES", "price": 649.00, "clearance": true, "version": 1},
+  {"sku": "PIXEL-9", "name": "Pixel 9", "category": "PHONES", "price": 599.00, "clearance": false, "version": 1},
+  {"sku": "CASE-IP15", "name": "Clear case for iPhone 15", "category": "CASES", "price": 29.99, "clearance": false, "version": 1},
+  {"sku": "CASE-S24", "name": "Leather case for Galaxy S24", "category": "CASES", "price": 39.99, "clearance": true, "version": 1},
+  {"sku": "CHG-20W", "name": "20W USB-C charger", "category": "CHARGERS", "price": 19.99, "clearance": false, "version": 1},
+  {"sku": "CHG-CAR", "name": "Car charger", "category": "CHARGERS", "price": 24.50, "clearance": false, "version": 1},
+  {"sku": "BUDS-2", "name": "Wireless earbuds", "category": "AUDIO", "price": 89.00, "clearance": false, "version": 1}
+]
