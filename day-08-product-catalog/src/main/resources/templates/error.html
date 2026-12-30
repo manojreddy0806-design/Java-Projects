@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('That did not work')}"></head>
+<body>
+<header th:replace="~{fragments :: top}"></header>
+<main>
+  <h1>That did not work</h1>
+  <p th:text="${reason}">There is no such page.</p>
+  <p><a th:href="@{/products}">All products</a></p>
+</main>
+</body>
+</html>

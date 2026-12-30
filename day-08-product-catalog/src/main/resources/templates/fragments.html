@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Parts that every page shares. -->
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title + ' - Product Catalog'}">Product Catalog</title>
+  <link rel="stylesheet" th:href="@{/static/styles.css}">
+</head>
+<body>
+<header th:fragment="top">
+  <a class="name" th:href="@{/products}">Product Catalog</a>
+</header>
+<p class="price" th:fragment="price(offer)">
+  <strong th:text="${'$' + offer.priceToday}">$20.99</strong>
+  <th:block th:if="${offer.deal}">
+    <s th:text="${'$' + offer.product.price}">$29.99</s>
+    <span class="deal" th:text="${offer.deal}">Clearance, 30% off</span>
+  </th:block>
+</p>
+</body>
+</html>

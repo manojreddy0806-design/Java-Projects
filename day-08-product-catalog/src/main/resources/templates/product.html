@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${offer.product.name})}"></head>
+<body>
+<header th:replace="~{fragments :: top}"></header>
+<main>
+  <h1 th:text="${offer.product.name}">iPhone 15</h1>
+  <p th:replace="~{fragments :: price(${offer})}"></p>
+  <dl>
+    <dt>Category</dt><dd th:text="${offer.product.category.label}">Phones</dd>
+    <dt>SKU</dt><dd th:text="${offer.product.sku}">IP15</dd>
+  </dl>
+  <p><a th:href="@{/products}">All products</a></p>
+</main>
+</body>
+</html>
