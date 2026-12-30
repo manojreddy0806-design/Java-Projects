@@ -6,7 +6,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.time.Clock;
 import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
+import java.time.format.DateTimeFormatter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -17,6 +17,7 @@ import org.springframework.stereotype.Component;
 @Component
 class ChangeLog {
     private static final Logger LOG = LoggerFactory.getLogger(ChangeLog.class);
+    private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     private final Path file;
     private final Clock clock;
@@ -32,7 +33,7 @@ class ChangeLog {
      */
     @EventListener
     synchronized void write(ProductChanged change) {
-        String line = LocalDateTime.now(clock).truncatedTo(ChronoUnit.SECONDS)
+        String line = LocalDateTime.now(clock).format(TIME)
                 + " " + change.sku() + " " + describe(change) + System.lineSeparator();
         try {
             Files.writeString(file, line, StandardOpenOption.CREATE, StandardOpenOption.APPEND);

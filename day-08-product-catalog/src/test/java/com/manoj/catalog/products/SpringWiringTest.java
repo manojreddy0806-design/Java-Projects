@@ -79,9 +79,9 @@ class SpringWiringTest {
             catalog.remove("IP15");
         }
         assertEquals(List.of(
-                "2026-03-02T09:30 IP15 added at 699.00",
-                "2026-03-02T09:30 IP15 price 699.00 -> 649.00",
-                "2026-03-02T09:30 IP15 removed"), Files.readAllLines(dir.resolve("changes.log")));
+                "2026-03-02 09:30:00 IP15 added at 699.00",
+                "2026-03-02 09:30:00 IP15 price 699.00 -> 649.00",
+                "2026-03-02 09:30:00 IP15 removed"), Files.readAllLines(dir.resolve("changes.log")));
     }
 
     @Test
