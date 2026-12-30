@@ -1,0 +1,22 @@
+# Tomcat with the app in it. Build the war first with: mvn verify
+services:
+  tomcat:
+    image: tomcat:10.1-jdk17
+    environment:
+      SPRING_PROFILES_ACTIVE: demo # starts with sample products
+      CATALOG_DIR: /data
+      CATALOG_STAFF_KEY: ${CATALOG_STAFF_KEY:-} # nobody can change the catalog without one
+      TZ: America/New_York
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - ./target/product-catalog.war:/usr/local/tomcat/webapps/product-catalog.war:ro
+      - catalog-data:/data
+    healthcheck:
+      test: curl -fsS -o /dev/null http://localhost:8080/product-catalog/products
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+volumes:
+  catalog-data:

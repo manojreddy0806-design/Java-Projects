@@ -81,3 +81,23 @@ jobs:
         run: |
           java -jar target/timetrack-design-1.0.0.jar | tee demo.txt
           diff sample-output/demo.txt demo.txt
+      - name: Change a price in the product catalog on Tomcat
+        working-directory: day-08-product-catalog
+        run: |
+          export CATALOG_STAFF_KEY=$(openssl rand -hex 16)
+          docker compose up -d --wait || { docker compose logs; exit 1; }
+          site=http://localhost:8081/product-catalog
+          change='{"sku":"PIXEL-9","name":"Pixel 9","category":"PHONES","price":549.00,"clearance":false,"version":1}'
+          send() { curl -sS -o answer.json -w '%{http_code}\n' -X PUT "$site/api/products/PIXEL-9" \
+            -H "Content-Type: application/json" -d "$change" "$@"; }
+          send | grep -x 401
+          send -H "X-Staff-Key: $CATALOG_STAFF_KEY" | grep -x 200
+          send -H "X-Staff-Key: $CATALOG_STAFF_KEY" | grep -x 409
+          cat answer.json
+          docker compose restart
+          docker compose up -d --wait
+          curl -fsS "$site/products/PIXEL-9" | tee product.html
+          grep -F '$549.00' product.html
+          curl -fsS "$site/static/styles.css" -o /dev/null
+          docker compose exec -T tomcat cat /data/changes.log | tee changes.txt
+          grep "PIXEL-9 price 599.00 -> 549.00" changes.txt
