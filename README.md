@@ -4,6 +4,17 @@ Hi, I'm Manoj, a Computer Science graduate from UMass Lowell. These are my Java 
 
 ## Projects
 
+### [Product Catalog](day-08-product-catalog)
+
+A product catalog for a phone store, with web pages for shoppers and a JSON API for staff, built with Spring and no Spring Boot.
+
+- Shows today's price with the best deal, and a new kind of deal is one new class
+- Lets shoppers search by name, category and highest price
+- Refuses a change made from an old copy, so staff cannot overwrite each other
+- Needs a staff key for changes, and logs each one through a Spring event
+
+**Built with:** Java 17, Spring Core, Spring MVC, Thymeleaf, Jackson, MockMvc, Tomcat, Docker Compose, JUnit 5, Maven
+
 ### [TimeTrack Design](day-07-timetrack-design)
 
 The object design of a time clock and billing app shared by many companies, drawn in UML and written in plain Java.
@@ -91,7 +102,7 @@ mvn package
 
 The Store Database and Month-End Reports also need Docker. Run `docker compose up -d --wait` in the project's folder first, because their tests use a real MySQL or Oracle server.
 
-The Repair Desk is a web app. Build it with `mvn verify`, which also tests it in a real Tomcat, then start it with Docker or your own Tomcat 10.1.
+The Repair Desk and Product Catalog are web apps. Build them with `mvn verify`, then start them with Docker or your own Tomcat 10.1.
 
 Each project's README shows how to start it.
 
