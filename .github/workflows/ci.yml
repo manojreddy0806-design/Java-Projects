@@ -13,6 +13,8 @@ jobs:
         run: docker compose -f day-03-store-database/docker-compose.yml up -d --wait
       - name: Start Oracle for the month-end reports
         run: docker compose -f day-05-month-end-reports/docker-compose.yml up -d --wait
+      - name: Start PostgreSQL for the orders API
+        run: docker compose -f day-09-orders-api/docker-compose.yml up -d --wait
       - name: Test every Maven project
         run: |
           for pom in */pom.xml; do
@@ -101,3 +103,27 @@ jobs:
           curl -fsS "$site/static/styles.css" -o /dev/null
           docker compose exec -T tomcat cat /data/changes.log | tee changes.txt
           grep "PIXEL-9 price 599.00 -> 549.00" changes.txt
+      - name: Place, pack and cancel an order with the orders API
+        working-directory: day-09-orders-api
+        run: |
+          start() {
+            java -jar target/orders-api-1.0.0.jar >> app.log 2>&1 &
+            app=$!
+            curl -fsS --retry 30 --retry-delay 1 --retry-connrefused "$site/products" -o /dev/null || { cat app.log; exit 1; }
+          }
+          send() { curl -sS -o answer.json -w '%{http_code}\n' -H "Content-Type: application/json" "$@"; }
+          site=http://localhost:8082/api
+          order='{"reference":"web-1001","customerName":"Ana Silva","email":"ana@example.com","items":[{"sku":"IP15","quantity":1},{"sku":"CASE","quantity":2}]}'
+          start
+          send "$site/orders" -d "$order" | grep -x 201
+          jq . answer.json
+          send "$site/orders" -d "$order" | grep -x 200
+          send -X PUT "$site/orders/1/status" -d '{"status":"SHIPPED"}' | grep -x 409
+          send -X PUT "$site/orders/1/status" -d '{"status":"PACKED"}' | grep -x 200
+          kill "$app"; wait "$app" || true
+          start
+          curl -fsS "$site/orders?status=PACKED" | jq -e '.page.totalElements == 1 and .content[0].total == 738.98'
+          curl -fsS "$site/products" | jq -e '.[] | select(.sku == "IP15") | .stock == 19'
+          send -X PUT "$site/orders/1/status" -d '{"status":"CANCELLED"}' | grep -x 200
+          curl -fsS "$site/products" | jq -e '.[] | select(.sku == "IP15") | .stock == 20'
+          kill "$app"
