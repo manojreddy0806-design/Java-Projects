@@ -1,0 +1,22 @@
+# A PostgreSQL server for this project. The password is only for this local database.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: orders
+      POSTGRES_USER: orders
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-local-only}
+    ports:
+      - "127.0.0.1:5433:5432" # 5433 so it does not clash with a PostgreSQL already on this computer
+    volumes:
+      - orders-data:/var/lib/postgresql/data
+      - ./docker/create-test-database.sql:/docker-entrypoint-initdb.d/create-test-database.sql:ro
+    healthcheck:
+      # Over TCP, because PostgreSQL starts once without TCP while it sets itself up.
+      test: pg_isready -h 127.0.0.1 -U orders -d orders
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+volumes:
+  orders-data:
