@@ -4,6 +4,17 @@ Hi, I'm Manoj, a Computer Science graduate from UMass Lowell. These are my Java 
 
 ## Projects
 
+### [Orders API](day-09-orders-api)
+
+A JSON API that takes orders for a phone store and follows each one until it is shipped or cancelled, built with Spring Boot and PostgreSQL.
+
+- Saves an order and takes its stock together, or changes nothing when one item is out of stock
+- Never oversells, tested with 40 orders on 8 threads for 10 phones
+- Returns the first order when the same one is sent twice, so a retry never buys two phones
+- Loads a page of orders in 2 queries, and a test fails if that number grows
+
+**Built with:** Java 17, Spring Boot, Spring Data JPA, Hibernate, PostgreSQL, Bean Validation, Docker Compose, MockMvc, JUnit 5, Maven
+
 ### [Product Catalog](day-08-product-catalog)
 
 A product catalog for a phone store, with web pages for shoppers and a JSON API for staff, built with Spring and no Spring Boot.
@@ -100,7 +111,7 @@ You need Java 17 and Maven. Open a project folder and run:
 mvn package
 ```
 
-The Store Database and Month-End Reports also need Docker. Run `docker compose up -d --wait` in the project's folder first, because their tests use a real MySQL or Oracle server.
+The Store Database, Month-End Reports and Orders API also need Docker. Run `docker compose up -d --wait` in the project's folder first, because their tests use a real MySQL, Oracle or PostgreSQL server.
 
 The Repair Desk and Product Catalog are web apps. Build them with `mvn verify`, then start them with Docker or your own Tomcat 10.1.
 
