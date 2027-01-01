@@ -4,6 +4,17 @@ Hi, I'm Manoj, a Computer Science graduate from UMass Lowell. These are my Java 
 
 ## Projects
 
+### [Login Service](day-10-login-service)
+
+A JSON API that logs in the staff of a phone store and gives other programs a signed token that says who they are.
+
+- Lets managers add accounts and switch them off, and keeps staff out of the manager addresses
+- Ends a session when its refresh token is used twice, because somebody may have stolen it
+- Stops password guessing after 5 tries, tested with 40 wrong guesses on 8 threads
+- Refuses tokens that were changed, unsigned, out of date or signed with another key
+
+**Built with:** Java 17, Spring Boot, Spring Security, JWT, bcrypt, JDBC, H2, Bean Validation, MockMvc, JUnit 5, Maven
+
 ### [Orders API](day-09-orders-api)
 
 A JSON API that takes orders for a phone store and follows each one until it is shipped or cancelled, built with Spring Boot and PostgreSQL.
