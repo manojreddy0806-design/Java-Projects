@@ -127,3 +127,36 @@ jobs:
           send -X PUT "$site/orders/1/status" -d '{"status":"CANCELLED"}' | grep -x 200
           curl -fsS "$site/products" | jq -e '.[] | select(.sku == "IP15") | .stock == 20'
           kill "$app"
+      - name: Log in, refresh and get locked out of the login service
+        working-directory: day-10-login-service
+        run: |
+          export MANAGER_EMAIL=mia@example.com MANAGER_PASSWORD=$(openssl rand -hex 16)
+          site=http://localhost:8083
+          start() {
+            java -jar target/login-service-1.0.0.jar >> app.log 2>&1 &
+            app=$!
+            curl -fsS --retry 30 --retry-delay 1 --retry-connrefused "$site/.well-known/jwks.json" -o keys.json || { cat app.log; exit 1; }
+          }
+          send() { curl -sS -o answer.json -w '%{http_code}\n' -H "Content-Type: application/json" "$@"; }
+          login() { send "$site/api/login" -d "{\"email\":\"$1\",\"password\":\"$2\"}"; }
+          refresh() { send "$site/api/refresh" -d "{\"refreshToken\":\"$1\"}"; }
+          start
+          jq -e '.keys[0] | .kty == "RSA" and (has("d") | not)' keys.json
+          login mia@example.com "$MANAGER_PASSWORD" | grep -x 200
+          access=$(jq -r .accessToken answer.json); refresh=$(jq -r .refreshToken answer.json)
+          staff=$(openssl rand -hex 16)
+          send "$site/api/accounts" -H "Authorization: Bearer $access" \
+            -d "{\"email\":\"ana@example.com\",\"name\":\"Ana Silva\",\"password\":\"$staff\",\"role\":\"STAFF\"}" | grep -x 201
+          login ana@example.com "$staff" | grep -x 200
+          send "$site/api/accounts" -H "Authorization: Bearer $(jq -r .accessToken answer.json)" | grep -x 403
+          kill "$app"; wait "$app" || true
+          start
+          send "$site/api/me" -H "Authorization: Bearer $access" | grep -x 200
+          jq -e '.role == "MANAGER"' answer.json
+          refresh "$refresh" | grep -x 200
+          next=$(jq -r .refreshToken answer.json)
+          refresh "$refresh" | grep -x 401
+          refresh "$next" | grep -x 401
+          for i in 1 2 3 4 5; do login ana@example.com wrong | grep -x 401; done
+          login ana@example.com "$staff" | grep -x 429
+          kill "$app"
