@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sales xmlns="urn:manoj:sales-file:v1" store="Boston">
+  <sale id="B-2001" date="2026-01-05" sku="PX8" quantity="2" unitPrice="699.50"/>
+  <sale id="B-2002" date="2026-02-06" sku="IP15" quantity="1" unitPrice="799.99"/>
+  <sale id="B-2003" date="2026-02-06" sku="CASE" quantity="1" unitPrice="19.99"/>
+  <sale id="B-2004" date="2026-02-20" sku="PX8" quantity="3" unitPrice="699.50"/>
+  <sale id="B-2005" date="2026-02-24" sku="PX8" quantity="-1" unitPrice="699.50"/>
+</sales>

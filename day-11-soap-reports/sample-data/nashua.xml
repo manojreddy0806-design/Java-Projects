@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sales xmlns="urn:manoj:sales-file:v1" store="Nashua">
+  <sale id="N-3001" date="2026-01-12" sku="CHARGER" quantity="2" unitPrice="24.99"/>
+  <sale id="N-3002" date="2026-01-30" sku="IP15" quantity="1" unitPrice="799.99"/>
+</sales>
