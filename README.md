@@ -4,6 +4,17 @@ Hi, I'm Manoj, a Computer Science graduate from UMass Lowell. These are my Java 
 
 ## Projects
 
+### [SOAP Report Service](day-11-soap-reports)
+
+A SOAP web service that gives other programs the sales reports of a phone store chain, built with JAX-WS from a handwritten WSDL.
+
+- Sends a store's month with a line per product, or ranks every store by revenue
+- Generates its Java interface and client from the WSDL, so the code cannot drift from the contract
+- Checks every message and sales file against an XML schema, and says what is wrong with it
+- Blocks XML that tries to make it open other files, tested on both a message and a sales file
+
+**Built with:** Java 17, SOAP, JAX-WS, WSDL, XML Schema, JAXB, StAX, JUnit 5, Maven
+
 ### [Login Service](day-10-login-service)
 
 A JSON API that logs in the staff of a phone store and gives other programs a signed token that says who they are.
