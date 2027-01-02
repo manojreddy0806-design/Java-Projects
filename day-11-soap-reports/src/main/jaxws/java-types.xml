@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Makes the generated classes use java.time.YearMonth for a month, in place of XMLGregorianCalendar. -->
+<jaxb:bindings version="3.0"
+               xmlns:jaxb="https://jakarta.ee/xml/ns/jaxb"
+               xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <jaxb:globalBindings>
+    <jaxb:javaType name="java.time.YearMonth" xmlType="xs:gYearMonth"
+                   parseMethod="java.time.YearMonth.parse" printMethod="toString"/>
+  </jaxb:globalBindings>
+</jaxb:bindings>

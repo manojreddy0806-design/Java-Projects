@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The contract of the service, written by hand. The Java classes are generated from it.
+  Read it from the top: the types, the messages made of them, the operations, and where to send them.
+-->
+<wsdl:definitions name="SalesReports"
+                  targetNamespace="urn:manoj:sales-reports:v1"
+                  xmlns:tns="urn:manoj:sales-reports:v1"
+                  xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+
+  <wsdl:types>
+    <xs:schema targetNamespace="urn:manoj:sales-reports:v1" elementFormDefault="qualified"
+               xmlns:tns="urn:manoj:sales-reports:v1"
+               xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+      <xs:element name="listStores">
+        <xs:complexType><xs:sequence/></xs:complexType>
+      </xs:element>
+      <xs:element name="listStoresResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="store" type="tns:StoreName" minOccurs="0" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="getMonthlyReport">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="store" type="tns:StoreName"/>
+            <xs:element name="month" type="tns:Month"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="getMonthlyReportResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="report" type="tns:MonthlyReport"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="rankStores">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="month" type="tns:Month"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="rankStoresResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="store" type="tns:RankedStore" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <!-- Sent inside a SOAP fault, so a program can act on the code without reading the sentence. -->
+      <xs:element name="reportProblem">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="code" type="tns:ProblemCode"/>
+            <xs:element name="message" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:complexType name="MonthlyReport">
+        <xs:sequence>
+          <xs:element name="store" type="tns:StoreName"/>
+          <xs:element name="month" type="tns:Month"/>
+          <xs:element name="sales" type="xs:int"/>
+          <xs:element name="returns" type="xs:int"/>
+          <xs:element name="units" type="xs:int"/>
+          <xs:element name="revenue" type="tns:Money"/>
+          <xs:element name="product" type="tns:ProductLine" maxOccurs="unbounded"/>
+        </xs:sequence>
+      </xs:complexType>
+
+      <xs:complexType name="ProductLine">
+        <xs:sequence>
+          <xs:element name="sku" type="xs:string"/>
+          <xs:element name="units" type="xs:int"/>
+          <xs:element name="revenue" type="tns:Money"/>
+        </xs:sequence>
+      </xs:complexType>
+
+      <xs:complexType name="RankedStore">
+        <xs:sequence>
+          <xs:element name="place" type="xs:int"/>
+          <xs:element name="name" type="tns:StoreName"/>
+          <xs:element name="revenue" type="tns:Money"/>
+        </xs:sequence>
+      </xs:complexType>
+
+      <xs:simpleType name="StoreName">
+        <xs:restriction base="xs:string">
+          <xs:minLength value="1"/>
+          <xs:maxLength value="40"/>
+        </xs:restriction>
+      </xs:simpleType>
+
+      <!-- xs:gYearMonth also allows a time zone, as in 2026-02Z. The pattern does not. -->
+      <xs:simpleType name="Month">
+        <xs:restriction base="xs:gYearMonth">
+          <xs:pattern value="[0-9]{4}-[0-9]{2}"/>
+        </xs:restriction>
+      </xs:simpleType>
+
+      <xs:simpleType name="Money">
+        <xs:restriction base="xs:decimal">
+          <xs:fractionDigits value="2"/>
+        </xs:restriction>
+      </xs:simpleType>
+
+      <xs:simpleType name="ProblemCode">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="UNKNOWN_STORE"/>
+          <xs:enumeration value="NO_SALES"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:schema>
+  </wsdl:types>
+
+  <wsdl:message name="ListStores">
+    <wsdl:part name="parameters" element="tns:listStores"/>
+  </wsdl:message>
+  <wsdl:message name="ListStoresResponse">
+    <wsdl:part name="parameters" element="tns:listStoresResponse"/>
+  </wsdl:message>
+  <wsdl:message name="GetMonthlyReport">
+    <wsdl:part name="parameters" element="tns:getMonthlyReport"/>
+  </wsdl:message>
+  <wsdl:message name="GetMonthlyReportResponse">
+    <wsdl:part name="parameters" element="tns:getMonthlyReportResponse"/>
+  </wsdl:message>
+  <wsdl:message name="RankStores">
+    <wsdl:part name="parameters" element="tns:rankStores"/>
+  </wsdl:message>
+  <wsdl:message name="RankStoresResponse">
+    <wsdl:part name="parameters" element="tns:rankStoresResponse"/>
+  </wsdl:message>
+  <wsdl:message name="ReportException">
+    <wsdl:part name="problem" element="tns:reportProblem"/>
+  </wsdl:message>
+
+  <wsdl:portType name="SalesReports">
+    <wsdl:operation name="listStores">
+      <wsdl:input message="tns:ListStores"/>
+      <wsdl:output message="tns:ListStoresResponse"/>
+    </wsdl:operation>
+    <wsdl:operation name="getMonthlyReport">
+      <wsdl:input message="tns:GetMonthlyReport"/>
+      <wsdl:output message="tns:GetMonthlyReportResponse"/>
+      <wsdl:fault name="reportProblem" message="tns:ReportException"/>
+    </wsdl:operation>
+    <wsdl:operation name="rankStores">
+      <wsdl:input message="tns:RankStores"/>
+      <wsdl:output message="tns:RankStoresResponse"/>
+      <wsdl:fault name="reportProblem" message="tns:ReportException"/>
+    </wsdl:operation>
+  </wsdl:portType>
+
+  <wsdl:binding name="SalesReportsSoap" type="tns:SalesReports">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="listStores">
+      <soap:operation soapAction=""/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getMonthlyReport">
+      <soap:operation soapAction=""/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="reportProblem"><soap:fault name="reportProblem" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="rankStores">
+      <soap:operation soapAction=""/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="reportProblem"><soap:fault name="reportProblem" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+
+  <wsdl:service name="SalesReportsService">
+    <wsdl:port name="SalesReportsPort" binding="tns:SalesReportsSoap">
+      <soap:address location="http://localhost:8084/sales-reports"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
