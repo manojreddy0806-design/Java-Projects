@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:r="urn:manoj:sales-reports:v1">
+  <soap:Body>
+    <r:getMonthlyReport>
+      <r:store>Salem</r:store>
+      <r:month>2026-02</r:month>
+    </r:getMonthlyReport>
+  </soap:Body>
+</soap:Envelope>

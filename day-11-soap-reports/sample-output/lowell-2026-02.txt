@@ -1,0 +1,11 @@
+Lowell, 2026-02
+
+Sales               5
+Returns             1
+Total              10      3218.42
+
+Product         Units      Revenue
+IP15                3      2378.98
+PX8                 1       699.50
+CHARGER             4        99.96
+CASE                2        39.98

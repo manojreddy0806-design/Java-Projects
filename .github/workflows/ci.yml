@@ -160,3 +160,27 @@ jobs:
           for i in 1 2 3 4 5; do login ana@example.com wrong | grep -x 401; done
           login ana@example.com "$staff" | grep -x 429
           kill "$app"
+      - name: Ask the SOAP report service for reports
+        working-directory: day-11-soap-reports
+        run: |
+          app="java -jar target/soap-reports-1.0.0.jar"
+          site=http://localhost:8084/sales-reports
+          $app serve sample-data > app.log 2>&1 &
+          service=$!
+          curl -fsS --retry 30 --retry-delay 1 --retry-connrefused "$site?wsdl" -o served.wsdl || { cat app.log; exit 1; }
+          grep -F "location=\"$site\"" served.wsdl
+          $app stores | tee stores.txt
+          grep -x Nashua stores.txt
+          $app report Lowell 2026-02 | tee report.txt
+          diff sample-output/lowell-2026-02.txt report.txt
+          $app rank 2026-02
+          if $app report Salem 2026-02 2> error.txt; then echo "An unknown store got a report"; exit 1; fi
+          grep -x "Unknown store: Salem" error.txt
+          send() { curl -sS -o answer.xml -w '%{http_code}\n' -H "Content-Type: text/xml" -d "@sample-requests/$1.xml" "$site"; cat answer.xml >&2; }
+          send monthly-report | grep -x 200
+          grep -F "<revenue>3218.42</revenue>" answer.xml
+          send unknown-store | grep -x 500
+          grep -F "UNKNOWN_STORE" answer.xml
+          send wrong-month | grep -x 500
+          grep -F "Client</faultcode>" answer.xml
+          kill "$service"
