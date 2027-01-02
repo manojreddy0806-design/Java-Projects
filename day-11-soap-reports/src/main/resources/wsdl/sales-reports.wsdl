@@ -6,13 +6,12 @@
 <wsdl:definitions name="SalesReports"
                   targetNamespace="urn:manoj:sales-reports:v1"
                   xmlns:tns="urn:manoj:sales-reports:v1"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
                   xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
                   xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
 
   <wsdl:types>
-    <xs:schema targetNamespace="urn:manoj:sales-reports:v1" elementFormDefault="qualified"
-               xmlns:tns="urn:manoj:sales-reports:v1"
-               xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:schema targetNamespace="urn:manoj:sales-reports:v1" elementFormDefault="qualified">
 
       <xs:element name="listStores">
         <xs:complexType><xs:sequence/></xs:complexType>
